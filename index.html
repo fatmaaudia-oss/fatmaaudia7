@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universitas Royal — Wujudkan Masa Depan Gemilang</title>
+  <meta name="description" content="Portal resmi Penerimaan Mahasiswa Baru Universitas Royal, Kisaran, Kabupaten Asahan, Sumatera Utara. Pilih program studi unggulan di bidang Teknologi, Ekonomi & Bisnis, Hukum, serta Sosial & Bahasa.">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & TEMA (LIGHT / DARK MODE)
+       ===================================================================== */
+    :root {
+      --navy: #0b1f4d;
+      --navy-deep: #071536;
+      --navy-soft: #132d6b;
+      --jingga: #ff7a30;
+      --jingga-hover: #ff620d;
+      --emas: #ffc845;
+      --surya: #fff1b8;
+      --surya-glow: rgba(255, 241, 184, 0.72);
+      --jendela: #7c97d1;
+      --langit: linear-gradient(180deg, #102a69 0%, #3a54a8 36%, #9b73b5 62%, #ff9a62 84%, #ffd58a 100%);
+      --permukaan-kartu: #ffffff;
+      --garis-halus: rgba(11, 31, 77, 0.1);
+      --bayangan-kartu: 0 12px 34px -10px rgba(11, 31, 77, 0.12);
+      --bayangan-hover: 0 20px 44px -12px rgba(11, 31, 77, 0.2);
+      --navbar-glass: rgba(11, 31, 77, 0.78);
+      --navbar-glass-scroll: rgba(11, 31, 77, 0.94);
+      --teks-redup: #5b677f;
+      --bg-halaman: #f6f8fc;
+      --bintang-opacity: 0;
+      --awan-opacity: 0.75;
+    }
+
+    [data-bs-theme="dark"] {
+      --surya: #e8eeff;
+      --surya-glow: rgba(196, 214, 255, 0.55);
+      --jendela: #ffd45c;
+      --langit: linear-gradient(180deg, #020612 0%, #0a173d 52%, #1d3069 82%, #33488c 100%);
+      --permukaan-kartu: #111c36;
+      --garis-halus: rgba(255, 255, 255, 0.1);
+      --bayangan-kartu: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
+      --bayangan-hover: 0 22px 46px -12px rgba(0, 0, 0, 0.72);
+      --navbar-glass: rgba(5, 13, 33, 0.76);
+      --navbar-glass-scroll: rgba(5, 13, 33, 0.95);
+      --teks-redup: #a3b1cc;
+      --bg-halaman: #081024;
+      --bintang-opacity: 1;
+      --awan-opacity: 0.12;
+    }
+
+    /* =====================================================================
+       2. DASAR & TIPOGRAFI
+       ===================================================================== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-halaman);
+      transition: background-color 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .angka {
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    section {
+      scroll-margin-top: 84px;
+    }
+
+    /* =====================================================================
+       3. NAVBAR STICKY GLASSMORPHISM
+       ===================================================================== */
+    .navbar {
+      background: var(--navbar-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.3s ease;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .navbar.scrolled {
+      background: var(--navbar-glass-scroll);
+      box-shadow: 0 10px 30px rgba(2, 6, 18, 0.28);
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--jingga), var(--emas));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a0d00;
+      box-shadow: 0 4px 14px rgba(255, 122, 48, 0.4);
+    }
+
+    .nav-link {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86) !important;
+      position: relative;
+      padding: 0.5rem 0.85rem !important;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link:focus {
+      color: var(--emas) !important;
+    }
+
+    /* =====================================================================
+       4. TOMBOL KUSTOM
+       ===================================================================== */
+    .btn-jingga {
+      background: linear-gradient(135deg, var(--jingga), #ff9547);
+      color: #1a0d00;
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 8px 20px -6px rgba(255, 122, 48, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-jingga:hover, .btn-jingga:focus {
+      background: linear-gradient(135deg, var(--emas), #ffd970);
+      color: #1a0d00;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(255, 200, 69, 0.55);
+    }
+
+    .btn-tema {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-tema:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       5. HERO SECTION SINEMATIK
+       ===================================================================== */
+    .hero {
+      background: var(--langit);
+      min-height: 92vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      transition: background 0.8s ease;
+    }
+
+    /* Lapisan bintang untuk Mode Malam */
+    .bintang-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--bintang-opacity);
+      transition: opacity 0.8s ease;
+      z-index: 0;
+    }
+
+    .bintang {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: kelapKelip var(--dur, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes kelapKelip {
+      from { opacity: 0.25; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Lapisan awan lembut untuk Mode Pagi */
+    .awan-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--awan-opacity);
+      transition: opacity 0.8s ease;
+      z-index: 0;
+    }
+
+    .awan {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      filter: blur(1px);
+      animation: awanGeser var(--dur, 40s) linear infinite;
+    }
+
+    @keyframes awanGeser {
+      from { transform: translateX(-20vw); }
+      to { transform: translateX(115vw); }
+    }
+
+    /* Matahari / Bulan (Surya) */
+    .surya {
+      position: absolute;
+      right: 12%;
+      bottom: 24%;
+      width: clamp(100px, 16vw, 190px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--surya);
+      box-shadow:
+        0 0 60px 20px var(--surya-glow),
+        0 0 140px 55px rgba(255, 200, 69, 0.28);
+      animation: terbit 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+      z-index: 1;
+    }
+
+    @keyframes terbit {
+      from { transform: translateY(260px) scale(0.85); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: clamp(3rem, 7vh, 5.5rem);
+      padding-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.2vw, 4.9rem);
+      line-height: 1.04;
+      text-shadow: 0 8px 34px rgba(11, 31, 77, 0.58);
+      margin-bottom: 1.1rem;
+    }
+
+    /* Countdown Pill */
+    .countdown-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(11, 31, 77, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      padding: 0.65rem 1.05rem;
+      border-radius: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cd-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-box strong {
+      font-size: 1.1rem;
+      color: var(--emas);
+      font-weight: 800;
+    }
+
+    .cd-box span {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* SVG Gedung Kampus */
+    .hero-svg-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: clamp(180px, 34vh, 330px);
+      display: block;
+    }
+
+    .bendera {
+      transform-origin: 601px 16px;
+      animation: kibar 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes kibar {
+      from { transform: skewY(-4deg) scaleX(0.95); }
+      to { transform: skewY(4deg) scaleX(1.03); }
+    }
+
+    .jendela-item {
+      transition: fill 0.6s ease, opacity 0.6s ease;
+    }
+
+    @media (max-width: 768px) {
+      .navbar, .hero-badge, .countdown-wrap { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+
+    /* =====================================================================
+       6. STATISTIK KAMPUS (FLOATING OVERLAP CARD)
+       ===================================================================== */
+    .stats-section {
+      position: relative;
+      z-index: 10;
+      margin-top: -3.2rem;
+    }
+
+    .stats-card {
+      background: var(--permukaan-kartu);
+      border: 1px solid var(--garis-halus);
+      border-radius: 1.5rem;
+      box-shadow: var(--bayangan-kartu);
+      padding: 1.85rem 1.5rem;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .stat-item {
+      padding: 0.6rem;
+      border-radius: 1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 122, 48, 0.12);
+      color: var(--jingga);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .angka {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      color: var(--jingga);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      color: var(--teks-redup);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    /* =====================================================================
+       7. PROGRAM STUDI (FILTER & KARTU)
+       ===================================================================== */
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--jingga);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    #filter .nav-link {
+      color: var(--teks-redup) !important;
+      background: var(--permukaan-kartu);
+      border: 1px solid var(--garis-halus);
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.22s ease;
+    }
+
+    #filter .nav-link:hover {
+      border-color: var(--jingga);
+      color: var(--jingga) !important;
+    }
+
+    #filter .nav-link.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff !important;
+      box-shadow: 0 8px 20px -6px rgba(11, 31, 77, 0.45);
+    }
+
+    [data-bs-theme="dark"] #filter .nav-link.active {
+      background: var(--jingga);
+      border-color: var(--jingga);
+      color: #1a0d00 !important;
+      box-shadow: 0 8px 20px -6px rgba(255, 122, 48, 0.45);
+    }
+
+    .prodi-card {
+      background: var(--permukaan-kartu);
+      border: 1px solid var(--garis-halus);
+      border-radius: 1.25rem;
+      padding: 1.65rem;
+      box-shadow: var(--bayangan-kartu);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      text-align: left;
+      color: inherit;
+    }
+
+    .prodi-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--jingga);
+      box-shadow: var(--bayangan-hover);
+    }
+
+    .prodi-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(11, 31, 77, 0.08), rgba(255, 122, 48, 0.14));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+    }
+
+    .badge-akreditasi {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    [data-bs-theme="dark"] .badge-akreditasi {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .fade-in-card {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       8. KEUNGGULAN / FASILITAS RINGKAS
+       ===================================================================== */
+    .fasilitas-strip {
+      background: var(--permukaan-kartu);
+      border-top: 1px solid var(--garis-halus);
+      border-bottom: 1px solid var(--garis-halus);
+    }
+
+    .fasilitas-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .fasilitas-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(11, 31, 77, 0.08);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    [data-bs-theme="dark"] .fasilitas-icon {
+      background: rgba(255, 200, 69, 0.14);
+      color: var(--emas);
+    }
+
+    /* =====================================================================
+       9. BERITA (CAROUSEL) & AGENDA (ACCORDION)
+       ===================================================================== */
+    .berita-slide {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+
+    .berita-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .berita-slide > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .accordion-item {
+      background: var(--permukaan-kartu);
+      border: 1px solid var(--garis-halus);
+      border-radius: 1rem !important;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 4px 14px rgba(11, 31, 77, 0.04);
+    }
+
+    .accordion-button {
+      background: var(--permukaan-kartu);
+      font-weight: 700;
+      padding: 1.1rem 1.25rem;
+      box-shadow: none !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: rgba(255, 122, 48, 0.1);
+      color: var(--jingga);
+    }
+
+    /* =====================================================================
+       10. FOOTER & TOMBOL BACK TO TOP
+       ===================================================================== */
+    .footer-arunika {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-arunika a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-arunika a:hover {
+      color: var(--emas);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 5.2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(11, 31, 77, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.28s ease;
+      z-index: 1030;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--jingga);
+      color: #1a0d00;
+    }
+
+    /* Chip Prospek Karier di Modal Info */
+    .chip-prospek {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 122, 48, 0.12);
+      color: var(--jingga);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Aksesibilitas: kurangi animasi jika pengguna memilih reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       NAVBAR STICKY GLASSMORPHISM
+       ================================================================= -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="navbarUtama" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand text-white" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <i class="bi bi-mortarboard-fill fs-5"></i>
+        </span>
+        <span>Universitas Royal</span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3 my-2 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#statistik">Statistik</a></li>
+          <li class="nav-item"><a class="nav-link" href="#program">Program Studi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kabar">Berita &amp; Agenda</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 pb-2 pb-lg-0">
+          <button id="tombolTema" class="btn btn-tema btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" type="button" aria-label="Ganti tema pagi atau malam"></button>
+          <button class="btn btn-jingga btn-sm px-3 py-2 rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#daftar">
+            <i class="bi bi-pencil-square me-1"></i>Daftar
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =================================================================
+       HERO SECTION SINEMATIK
+       ================================================================= -->
+  <header class="hero">
+    <!-- Lapisan Bintang (Mode Malam) -->
+    <div class="bintang-layer" id="bintangLayer" aria-hidden="true"></div>
+
+    <!-- Lapisan Awan Lembut (Mode Pagi) -->
+    <div class="awan-layer" aria-hidden="true">
+      <div class="awan" style="top:16%; width:180px; height:42px; --dur:46s;"></div>
+      <div class="awan" style="top:30%; width:240px; height:52px; --dur:62s; animation-delay:-18s;"></div>
+      <div class="awan" style="top:12%; width:130px; height:32px; --dur:38s; animation-delay:-9s;"></div>
+    </div>
+
+    <!-- Matahari / Bulan -->
+    <div class="surya" aria-hidden="true"></div>
+
+    <!-- Konten Utama Hero -->
+    <div class="container hero-content">
+      <div class="row">
+        <div class="col-lg-9 col-xl-8">
+          <div class="hero-badge">
+            <i class="bi bi-stars text-warning"></i>
+            <span>PMB 2026/2027 Gelombang 1 · Kisaran, Asahan</span>
+          </div>
+
+          <h1>Wujudkan Masa Depan Gemilang Bersama Universitas Royal</h1>
+
+          <p class="fs-5 text-white-50 col-lg-10 mb-3" style="color: rgba(255,255,255,0.92) !important;">
+            Kampus unggulan berbasis teknologi dan kewirausahaan di Sumatera Utara. Penerimaan Mahasiswa Baru (PMB) Gelombang 1 ditutup dalam <strong id="sisa" class="text-warning"></strong> hari lagi.
+          </p>
+
+          <!-- Live Countdown Pill -->
+          <div class="countdown-wrap" aria-label="Hitung mundur penutupan Gelombang 1">
+            <span class="small fw-semibold me-1"><i class="bi bi-clock-history text-warning me-1"></i>Sisa waktu:</span>
+            <span class="cd-box"><strong id="cdHari">0</strong><span>Hari</span></span>
+            <span class="cd-box"><strong id="cdJam">00</strong><span>Jam</span></span>
+            <span class="cd-box"><strong id="cdMenit">00</strong><span>Mnt</span></span>
+            <span class="cd-box"><strong id="cdDetik">00</strong><span>Dtk</span></span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-jingga btn-lg px-4 py-3 rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#daftar">
+              Daftar sekarang <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+            <a class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-semibold" href="#program">
+              Lihat program studi
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ilustrasi SVG Gedung Kampus Universitas Royal -->
+    <div class="hero-svg-wrap" aria-hidden="true">
+      <svg viewBox="0 0 1200 310" preserveAspectRatio="xMidYMax slice">
+        <!-- Bukit Belakang -->
+        <path d="M0 245 Q220 185 450 230 T920 220 T1200 205 V310 H0Z" fill="#0b1f4d" opacity="0.45"/>
+
+        <!-- Gedung Kampus Utama & Sayap -->
+        <g fill="#0b1f4d">
+          <!-- Sayap Kiri -->
+          <rect x="170" y="172" width="270" height="128" rx="4"/>
+          <rect x="160" y="164" width="290" height="12" rx="3"/>
+          <!-- Sayap Kanan -->
+          <rect x="760" y="172" width="270" height="128" rx="4"/>
+          <rect x="750" y="164" width="290" height="12" rx="3"/>
+          <!-- Menara / Gedung Pusat -->
+          <rect x="438" y="112" width="324" height="188" rx="4"/>
+          <!-- Pilar Atap Klasik Modern -->
+          <path d="M416 118 L600 42 L784 118 Z"/>
+          <!-- Tiang Bendera -->
+          <rect x="597" y="6" width="5" height="42" rx="2"/>
+          <!-- Pintu Utama Melengkung -->
+          <path d="M568 290 V248 A32 32 0 0 1 632 248 V290 Z" fill="#183882"/>
+          <!-- Siluet Pepohonan Kampus -->
+          <circle cx="115" cy="242" r="28"/>
+          <circle cx="142" cy="252" r="20"/>
+          <circle cx="1075" cy="238" r="30"/>
+          <circle cx="1108" cy="250" r="22"/>
+          <!-- Bukit Depan -->
+          <path d="M0 274 Q150 236 300 268 T600 264 T900 268 T1200 248 V310 H0Z"/>
+        </g>
+
+        <!-- Bendera Berkibar -->
+        <path class="bendera" d="M601 7 H639 L629 17 L639 27 H601 Z" fill="#ff7a30"/>
+
+        <!-- Jendela Gedung (di-generate dinamis via JavaScript) -->
+        <g id="jendela" style="fill: var(--jendela);"></g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         STATISTIK KAMPUS (FLOATING CARD OVERLAP)
+         ================================================================= -->
+    <section id="statistik" class="stats-section">
+      <div class="container">
+        <div class="stats-card">
+          <div class="row g-3 g-md-4 text-center">
+            <div class="col-6 col-lg-3">
+              <div class="stat-item">
+                <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="angka" data-n="4500" data-s="+">0</div>
+                <div class="stat-label">Mahasiswa aktif</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-item">
+                <div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="angka" data-n="7">0</div>
+                <div class="stat-label">Program studi</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-item">
+                <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+                <div class="angka" data-n="180">0</div>
+                <div class="stat-label">Dosen &amp; praktisi</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-item">
+                <div class="stat-icon"><i class="bi bi-briefcase-fill"></i></div>
+                <div class="angka" data-n="92" data-s="%">0</div>
+                <div class="stat-label">Lulusan terserap kerja</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PROGRAM STUDI INTERAKTIF
+         ================================================================= -->
+    <section id="program" class="container py-5 mt-3">
+      <div class="d-flex flex-column flex-md-row md-align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="section-eyebrow">Akademik &amp; Karier</span>
+          <h2 class="mb-1">Pilih program studimu</h2>
+          <p class="mb-0" style="color: var(--teks-redup);">Kurikulum adaptif yang dirancang bersama industri untuk masa depan gemilang.</p>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="nav nav-pills flex-wrap gap-2 mb-4" id="filter" role="tablist" aria-label="Filter kategori program studi">
+        <button class="nav-link active" type="button" data-f="semua">Semua</button>
+        <button class="nav-link" type="button" data-f="tek">Teknologi</button>
+        <button class="nav-link" type="button" data-f="eko">Ekonomi &amp; Bisnis</button>
+        <button class="nav-link" type="button" data-f="huk">Hukum</button>
+        <button class="nav-link" type="button" data-f="sos">Pendidikan / Bahasa</button>
+      </div>
+
+      <!-- Container Kartu Program Studi -->
+      <div class="row g-4" id="kartu"></div>
+    </section>
+
+    <!-- =================================================================
+         KEUNGGULAN & FASILITAS KAMPUS
+         ================================================================= -->
+    <section id="fasilitas" class="fasilitas-strip py-5 my-3">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-4">
+          <span class="section-eyebrow">Ekosistem Belajar</span>
+          <h2>Fasilitas penunjang inovasi</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="fasilitas-item">
+              <div class="fasilitas-icon"><i class="bi bi-cpu-fill"></i></div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Lab Komputer Modern</h3>
+                <p class="small mb-0" style="color: var(--teks-redup);">Perangkat terbaru untuk pemrograman, jaringan, dan analisis data.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="fasilitas-item">
+              <div class="fasilitas-icon"><i class="bi bi-book-half"></i></div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Perpustakaan Digital</h3>
+                <p class="small mb-0" style="color: var(--teks-redup);">Akses ribuan jurnal internasional dan ruang baca kolaboratif.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="fasilitas-item">
+              <div class="fasilitas-icon"><i class="bi bi-mic-fill"></i></div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Studio Kreatif &amp; Podcast</h3>
+                <p class="small mb-0" style="color: var(--teks-redup);">Mendukung praktik komunikasi, produksi konten, dan penyiaran.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="fasilitas-item">
+              <div class="fasilitas-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Inkubator Bisnis</h3>
+                <p class="small mb-0" style="color: var(--teks-redup);">Pendampingan startup mahasiswa langsung dari praktisi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BERITA KAMPUS (CAROUSEL) & AGENDA (ACCORDION)
+         ================================================================= -->
+    <section id="kabar" class="container py-5">
+      <div class="row g-4 g-lg-5">
+        <!-- Berita Kampus -->
+        <div class="col-lg-7">
+          <span class="section-eyebrow">Kabar Terbaru</span>
+          <h2 class="mb-3">Berita kampus</h2>
+
+          <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white shadow-lg" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators mb-2">
+              <button type="button" data-bs-target="#geser" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#geser" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#geser" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <div class="berita-slide" style="background: linear-gradient(135deg, #0b1f4d 0%, #2b54b8 100%);">
+                  <div class="mb-2 d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill text-bg-warning text-dark fw-bold">Prestasi</span>
+                    <span class="small opacity-75"><i class="bi bi-calendar3 me-1"></i>Desember 2026</span>
+                  </div>
+                  <h3 class="h2 mb-2">Tim mahasiswa juara lomba aplikasi nasional</h3>
+                  <p class="mb-3 opacity-90">Inovasi aplikasi pengelolaan sampah digital karya mahasiswa Fakultas Ilmu Komputer meraih peringkat pertama.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <div class="berita-slide" style="background: linear-gradient(135deg, #7a2d0b 0%, #d4601c 100%);">
+                  <div class="mb-2 d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill bg-light text-dark fw-bold">Fasilitas</span>
+                    <span class="small opacity-75"><i class="bi bi-calendar3 me-1"></i>November 2026</span>
+                  </div>
+                  <h3 class="h2 mb-2">Laboratorium komputer modern resmi dibuka</h3>
+                  <p class="mb-3 opacity-90">Dilengkapi perangkat spesifikasi tinggi untuk praktik pemrograman web, jaringan, kecerdasan buatan, dan sains data.</p>
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <div class="berita-slide" style="background: linear-gradient(135deg, #064e3b 0%, #0f8a6a 100%);">
+                  <div class="mb-2 d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill bg-info text-dark fw-bold">Pengabdian</span>
+                    <span class="small opacity-75"><i class="bi bi-calendar3 me-1"></i>Oktober 2026</span>
+                  </div>
+                  <h3 class="h2 mb-2">Pengabdian masyarakat &amp; UMKM di Asahan</h3>
+                  <p class="mb-3 opacity-90">Dosen dan mahasiswa memberikan pelatihan pemasaran digital dan pembukuan keuangan bagi pelaku UMKM di Kisaran.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#geser" data-bs-slide="prev" aria-label="Berita sebelumnya">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#geser" data-bs-slide="next" aria-label="Berita berikutnya">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Agenda Kampus -->
+        <div class="col-lg-5">
+          <span class="section-eyebrow">Catat Tanggalnya</span>
+          <h2 class="mb-3">Agenda</h2>
+
+          <div class="accordion" id="agenda">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                  <i class="bi bi-calendar-event me-2 text-warning"></i>15 Januari 2027: Open House Universitas Royal
+                </button>
+              </h3>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda">
+                <div class="accordion-body" style="color: var(--teks-redup);">
+                  Tur kampus, konsultasi pemilihan prodi bersama dosen, dan pameran karya teknologi mahasiswa di Kisaran.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                  <i class="bi bi-cpu me-2 text-warning"></i>20 Februari 2027: Seminar Teknologi &amp; AI
+                </button>
+              </h3>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda">
+                <div class="accordion-body" style="color: var(--teks-redup);">
+                  Membahas pemanfaatan kecerdasan buatan (AI) dan transformasi digital untuk memajukan usaha lokal di Asahan.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                  <i class="bi bi-hourglass-split me-2 text-warning"></i>31 Maret 2027: Penutupan PMB Gelombang 1
+                </button>
+              </h3>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda">
+                <div class="accordion-body" style="color: var(--teks-redup);">
+                  Batas akhir pengisian formulir dan kelengkapan berkas pendaftaran Gelombang 1 Universitas Royal.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       FOOTER PROFESIONAL
+       ================================================================= -->
+  <footer class="footer-arunika pt-5 pb-4 mt-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-white border-opacity-10">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-icon" aria-hidden="true">
+              <i class="bi bi-mortarboard-fill fs-5"></i>
+            </span>
+            <span class="h5 mb-0 text-white fw-bold">Universitas Royal</span>
+          </div>
+          <p class="small mb-3 pe-lg-5">
+            Mencetak lulusan yang inovatif, berkarakter, dan siap bersaing di era digital melalui pendidikan tinggi berkualitas di Kisaran, Kabupaten Asahan, Sumatera Utara.
+          </p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="h6 text-white fw-bold mb-3">Tautan Cepat</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#statistik">Statistik Kampus</a></li>
+            <li><a href="#program">Program Studi</a></li>
+            <li><a href="#fasilitas">Fasilitas</a></li>
+            <li><a href="#kabar">Berita &amp; Agenda</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h3 class="h6 text-white fw-bold mb-3">Kontak &amp; Layanan</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>Jl. Prof. H.M. Yamin No. 173, Kisaran, Kabupaten Asahan, Sumatera Utara</li>
+            <li><i class="bi bi-envelope-fill text-warning me-2"></i>pmb@universitasroyal.ac.id</li>
+            <li><i class="bi bi-telephone-fill text-warning me-2"></i>(0623) 41079</li>
+            <li><i class="bi bi-clock-fill text-warning me-2"></i>Senin–Jumat, 08.00–16.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+        <div>Dibuat oleh <strong class="text-warning">Fatma Audia</strong> (Kelas SI-3H) &middot; Desain Website Lanjutan.</div>
+        <div>&copy; 2026 Universitas Royal Kisaran. Beberapa angka &amp; berita bersifat simulasi.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol Back to Top -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Kembali ke atas">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- =================================================================
+       MODAL DETAIL PRODI (#info)
+       ================================================================= -->
+  <div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0">
+          <div class="d-flex align-items-center gap-2">
+            <span id="ikonProdi" class="fs-2" aria-hidden="true"></span>
+            <div>
+              <span id="akredProdi" class="badge-akreditasi d-inline-block mb-1"></span>
+              <h3 class="modal-title fs-4 fw-bold mb-0" id="namaProdi"></h3>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <p id="deskProdi" class="mb-3" style="color: var(--teks-redup);"></p>
+          <div class="fw-bold small text-uppercase mb-2" style="letter-spacing: 0.06em;">Prospek Karier:</div>
+          <div id="prospek" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <div class="modal-footer border-top-0 pt-2">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-jingga rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#daftar">
+            Daftar di prodi ini <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL PENDAFTARAN (#daftar)
+       ================================================================= -->
+  <div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content rounded-4 border-0 shadow-lg" id="formDaftar" novalidate>
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title fs-5 fw-bold mb-0" id="judulDaftar">Pendaftaran mahasiswa baru</h3>
+            <small style="color: var(--teks-redup);">Gelombang 1 — Tahun Akademik 2026/2027</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="nama">Nama lengkap</label>
+            <input class="form-control rounded-3 py-2" id="nama" placeholder="Masukkan nama sesuai ijazah" required>
+            <div class="invalid-feedback">Mohon isi nama lengkap Anda.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="email">Email</label>
+            <input class="form-control rounded-3 py-2" id="email" type="email" placeholder="nama@email.com" required>
+            <div class="invalid-feedback">Mohon masukkan alamat email yang valid.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="whatsapp">Nomor WhatsApp <span class="fw-normal small text-muted">(opsional)</span></label>
+            <input class="form-control rounded-3 py-2" id="whatsapp" type="tel" placeholder="08xxxxxxxxxx">
+          </div>
+
+          <div class="mb-1">
+            <label class="form-label fw-semibold" for="pilih">Program studi</label>
+            <select class="form-select rounded-3 py-2" id="pilih" required></select>
+            <div class="invalid-feedback">Silakan pilih program studi tujuan Anda.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-jingga rounded-pill px-4">
+            <i class="bi bi-send-fill me-1"></i>Kirim pendaftaran
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       TOAST NOTIFIKASI (#toast)
+       ================================================================= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast align-items-center text-bg-success border-0 rounded-3 shadow-lg" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold">
+          <i class="bi bi-check-circle-fill me-2"></i>Formulir sudah lengkap. Ini simulasi, data belum dikirim.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    /* =================================================================
+       1. DATA & LOGIKA PROGRAM STUDI (FILTER + MODAL INFO)
+       [kelompok, ikon, nama, deskripsi, prospek, akreditasi]
+       ================================================================= */
+    const prodi = [
+      ['tek', '💻', 'Sistem Informasi', 'Menghubungkan kebutuhan bisnis dan organisasi dengan solusi sistem informasi modern.', 'Analis sistem, konsultan TI, analis data, manajer proyek TI', 'Akreditasi Baik Sekali'],
+      ['tek', '🖥️', 'Rekayasa Sistem Komputer', 'Merancang perangkat keras, sistem tertanam (IoT), dan infrastruktur jaringan komputer.', 'Teknisi jaringan, IoT engineer, administrator sistem', 'Akreditasi Baik Sekali'],
+      ['tek', '🖧', 'Sistem Komputer', 'Mempelajari arsitektur komputer, sistem operasi, jaringan, dan komputasi terdistribusi.', 'System engineer, network architect, embedded developer', 'Akreditasi Baik Sekali'],
+      ['eko', '📈', 'Manajemen', 'Mempelajari kepemimpinan bisnis, strategi organisasi, dan pemasaran digital.', 'Manajer operasional, wirausaha, digital marketer', 'Akreditasi Baik'],
+      ['huk', '⚖️', 'Hukum', 'Memahami regulasi nasional, hukum bisnis, teknologi, dan peradilan.', 'Advokat, konsultan hukum, legal officer, hakim/jaksa', 'Akreditasi Baik']
+    ];
+
+    function tampil(f) {
+      $('kartu').innerHTML = prodi
+        .map((p, i) => ({ p, i }))
+        .filter(({ p }) => f === 'semua' || p[0] === f)
+        .map(({ p, i }, idx) => `
+          <div class="col-sm-6 col-lg-4 fade-in-card" style="animation-delay:${idx * 55}ms">
+            <button type="button" class="prodi-card" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+              <div class="d-flex justify-content-between align-items-start w-100 mb-3">
+                <span class="prodi-icon-box" aria-hidden="true">${p[1]}</span>
+                <span class="badge-akreditasi">${p[5]}</span>
+              </div>
+              <span class="h4 fw-bold d-block mb-2">${p[2]}</span>
+              <span class="small mb-4" style="color: var(--teks-redup);">${p[3]}</span>
+              <span class="mt-auto fw-bold small" style="color: var(--jingga);">
+                Lihat Detail &amp; Prospek <i class="bi bi-arrow-right ms-1"></i>
+              </span>
+            </button>
+          </div>
+        `).join('');
+    }
+
+    $('filter').onclick = e => {
+      const tombol = e.target.closest('[data-f]');
+      if (!tombol) return;
+      for (const b of $('filter').children) {
+        b.classList.toggle('active', b === tombol);
+      }
+      tampil(tombol.dataset.f);
+    };
+
+    $('kartu').onclick = e => {
+      const kartu = e.target.closest('[data-i]');
+      if (!kartu) return;
+      const p = prodi[kartu.dataset.i];
+      $('ikonProdi').textContent = p[1];
+      $('akredProdi').textContent = p[5];
+      $('namaProdi').textContent = p[2];
+      $('deskProdi').textContent = p[3];
+      $('prospek').innerHTML = p[4]
+        .split(',')
+        .map(item => `<span class="chip-prospek"><i class="bi bi-briefcase-fill"></i>${item.trim()}</span>`)
+        .join('');
+      $('pilih').value = p[2];
+    };
+
+    $('pilih').innerHTML =
+      '<option value="">Pilih program studi</option>' +
+      prodi.map(p => `<option value="${p[2]}">${p[2]}</option>`).join('');
+
+    tampil('semua');
+
+    /* =================================================================
+       2. GENERATE JENDELA GEDUNG & BINTANG LANGIT MALAM
+       ================================================================= */
+    let jendela = '';
+    [
+      [194, 192, 7, 2, 34], // Sayap kiri
+      [784, 192, 7, 2, 34], // Sayap kanan
+      [464, 136, 8, 3, 37]  // Gedung utama
+    ].forEach(([x, y, kolom, baris, jarak]) => {
+      for (let i = 0; i < kolom; i++) {
+        for (let j = 0; j < baris; j++) {
+          jendela += `<rect class="jendela-item" x="${x + i * jarak}" y="${y + j * 34}" width="16" height="22" rx="8"/>`;
+        }
+      }
+    });
+    $('jendela').innerHTML = jendela;
+
+    // Bintang acak di langit malam
+    let bintangHtml = '';
+    for (let i = 0; i < 28; i++) {
+      const top = Math.random() * 68;
+      const left = Math.random() * 100;
+      const size = (Math.random() * 2.4 + 1).toFixed(1);
+      const dur = (Math.random() * 3 + 2).toFixed(1);
+      const delay = (Math.random() * 3).toFixed(1);
+      bintangHtml += `<span class="bintang" style="top:${top}%;left:${left}%;width:${size}px;height:${size}px;--dur:${dur}s;--delay:${delay}s"></span>`;
+    }
+    $('bintangLayer').innerHTML = bintangHtml;
+
+    /* =================================================================
+       3. LIVE COUNTDOWN KE 31 DESEMBER 2026
+       ================================================================= */
+    const targetTanggal = new Date('2026-12-31T23:59:59').getTime();
+
+    function updateCountdown() {
+      const selisih = Math.max(0, targetTanggal - Date.now());
+      const hari = Math.floor(selisih / 86400000);
+      const jam = Math.floor((selisih % 86400000) / 3600000);
+      const menit = Math.floor((selisih % 3600000) / 60000);
+      const detik = Math.floor((selisih % 60000) / 1000);
+
+      $('sisa').textContent = Math.max(0, Math.ceil(selisih / 86400000));
+      $('cdHari').textContent = hari;
+      $('cdJam').textContent = String(jam).padStart(2, '0');
+      $('cdMenit').textContent = String(menit).padStart(2, '0');
+      $('cdDetik').textContent = String(detik).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =================================================================
+       4. ANIMASI ANGKA STATISTIK (INTERSECTION OBSERVER)
+       ================================================================= */
+    const amati = new IntersectionObserver(daftar => {
+      daftar.forEach(d => {
+        if (!d.isIntersecting) return;
+        amati.unobserve(d.target);
+        const el = d.target;
+        const target = Number(el.dataset.n);
+        const suffix = el.dataset.s || '';
+        const mulai = performance.now();
+
+        const jalan = t => {
+          const k = Math.max(0, Math.min((t - mulai) / 1400, 1));
+          const ease = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * ease).toLocaleString('id-ID') + suffix;
+          if (k < 1) requestAnimationFrame(jalan);
+        };
+        requestAnimationFrame(jalan);
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('[data-n]').forEach(el => amati.observe(el));
+
+    /* =================================================================
+       5. FORMULIR PENDAFTARAN & TOAST NOTIFIKASI
+       ================================================================= */
+    $('formDaftar').onsubmit = e => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+      bootstrap.Modal.getInstance($('daftar')).hide();
+      form.reset();
+      form.classList.remove('was-validated');
+      bootstrap.Toast.getOrCreateInstance($('toast')).show();
+    };
+
+    /* =================================================================
+       6. MODE PAGI / MALAM
+       ================================================================= */
+    function aturTema(mode) {
+      document.documentElement.dataset.bsTheme = mode;
+      $('tombolTema').innerHTML = mode === 'dark'
+        ? '<i class="bi bi-sun-fill text-warning"></i><span>Pagi</span>'
+        : '<i class="bi bi-moon-stars-fill"></i><span>Malam</span>';
+    }
+
+    $('tombolTema').onclick = () => {
+      const modeSaatIni = document.documentElement.dataset.bsTheme;
+      aturTema(modeSaatIni === 'dark' ? 'light' : 'dark');
+    };
+    aturTema('light');
+
+    /* =================================================================
+       7. EFEK SCROLL NAVBAR & TOMBOL BACK TO TOP
+       ================================================================= */
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      $('navbarUtama').classList.toggle('scrolled', y > 40);
+      $('backToTop').classList.toggle('show', y > 400);
+    });
+
+    $('backToTop').onclick = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+</body>
+</html>
